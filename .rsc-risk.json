@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "trunks": ["main"],
+  "rules": [
+    {
+      "class": "migrations",
+      "tier": 2,
+      "path": "^infra/postgres/",
+      "because": "Database schema and migration changes require human review."
+    },
+    {
+      "class": "infra",
+      "tier": 2,
+      "path": "^infra/terraform/",
+      "because": "Terraform infrastructure changes require human review."
+    },
+    {
+      "class": "ci",
+      "tier": 2,
+      "path": "^\\.github/workflows/",
+      "because": "CI/CD workflow and permission changes require human review."
+    },
+    {
+      "class": "auth-gating",
+      "tier": 2,
+      "path": "^src/llm_regression_lab/(api|service)\\.py$",
+      "because": "Auth enforcement and release gating logic require human review."
+    }
+  ]
+}

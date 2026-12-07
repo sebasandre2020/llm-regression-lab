@@ -13,7 +13,20 @@ from jsonschema import Draft202012Validator, FormatChecker
 from openapi_spec_validator import validate
 
 ROOT = Path(__file__).resolve().parents[1]
-IGNORED = {".venv", ".git", "node_modules", ".terraform", ".ruff_cache", ".pytest_cache", "artifacts"}
+IGNORED = {
+    ".venv",
+    ".git",
+    "node_modules",
+    ".terraform",
+    ".ruff_cache",
+    ".pytest_cache",
+    "artifacts",
+    ".rsc",
+    ".codex",
+    ".gemini",
+    ".opencode",
+    ".worktrees",
+}
 
 
 def files(pattern):
